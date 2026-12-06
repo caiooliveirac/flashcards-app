@@ -16,7 +16,7 @@ Procedimentos completos: `~/labctl/README.md` no servidor magalu.
 | Porta | 3060 (nginx → flashcards.mnrs.com.br) | 4060 (só 127.0.0.1) |
 | Banco | `flashcards` (postgres host) | `flashcards_lab` (`DATABASE_URL_APP/SERVICE` reescritos) |
 
-- **LAB**: editar no Mac (`~/Projetos/flashcards`) e `lab push flashcards`.
+- **LAB**: editar no Mac (`~/flashcards`) e `lab push flashcards`.
   Usuário abre `http://localhost:4060` (túnel `ssh -fN magalu-lab`).
   Logs: `ssh magalu labctl lab flashcards logs`.
 - **STATUS**: `ssh magalu labctl status flashcards`.
