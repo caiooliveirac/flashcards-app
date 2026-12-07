@@ -13,6 +13,8 @@ import {
   suspendCardAction,
   undoReviewAction,
 } from "./actions";
+import { falaDaDuda } from "./duda-fala";
+import { DudaLivre } from "./duda-livre";
 import { LeechFix } from "./leech-fix";
 import {
   advanceQueue,
@@ -467,6 +469,9 @@ export function ReviewSession({
                 <div className="note-back ms-shutter">
                   {renderBlocks(card.content.back, renderOpts)}
                 </div>
+              ) : null}
+              {revealed && card.content.kind === "basic" && falaDaDuda(card.content.back) ? (
+                <DudaLivre key={`${card.cardId}-${queue.presentation}`} chave={card.cardId} texto={falaDaDuda(card.content.back)!} />
               ) : null}
             </>
           ) : (
