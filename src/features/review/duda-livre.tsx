@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { createPortal } from "react-dom";
 
 const CSS = `
 @keyframes duda-respira { 0%,100% { transform: translateY(0) } 50% { transform: translateY(-3px) } }
@@ -31,8 +32,11 @@ export function DudaLivre({ texto, chave }: { texto: string; chave: string }) {
   }, [texto, chave]);
 
   const fora = estado === "fora";
+  // Portal no body: o card de revisão tem transform (tilt), que viraria o
+  // bloco de contenção do position: fixed e prenderia a Duda dentro dele.
+  if (typeof document === "undefined") return null;
   const desloca = fora ? (direita ? "translateX(115%)" : "translateX(-115%)") : direita ? "translateX(10%)" : "translateX(-10%)";
-  return (
+  return createPortal(
     <div className="pointer-events-none fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+120px)] z-50 mx-auto h-[190px] w-full max-w-[560px]" aria-live="polite">
       <style>{CSS}</style>
       <div
@@ -54,6 +58,7 @@ export function DudaLivre({ texto, chave }: { texto: string; chave: string }) {
           <span className="mt-0.5 block text-[14px] font-normal leading-snug">{texto}</span>
         </div>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }
